@@ -38,15 +38,9 @@ const setPos = v => box.style.setProperty("--pos", v + "%");
 range.addEventListener("input", () => { touched = true; setPos(range.value); });
 range.addEventListener("pointerdown", () => touched = true);
 once([box], "seen", () => {
-  if (reduce) return;
-  const t0 = performance.now();
-  const demo = t => {
-    if (touched) return;
-    const p = Math.min(1, (t - t0) / 2400), v = 50 + Math.sin(p * Math.PI * 2) * 32;
-    setPos(v); range.value = v;
-    if (p < 1) requestAnimationFrame(demo);
-  };
-  requestAnimationFrame(demo);
+  // Não animar o comparador automaticamente: no celular isso parece
+  // que a página está pulando. A pessoa controla pelo slider.
+  box.classList.add("seen");
 }, .6);
 
 // barra de progresso + parallax das fotos
@@ -56,7 +50,10 @@ const onScroll = () => {
   queued = false;
   const max = document.documentElement.scrollHeight - innerHeight;
   bar.style.transform = `scaleX(${max ? scrollY / max : 0})`;
-  if (reduce) return;
+  if (reduce || matchMedia("(max-width: 820px), (pointer: coarse)").matches) {
+    par.forEach(img => img.style.translate = "0 0");
+    return;
+  }
   par.forEach(img => {
     const r = img.parentElement.getBoundingClientRect();
     const d = (r.top + r.height / 2 - innerHeight / 2) * -img.dataset.parallax;
