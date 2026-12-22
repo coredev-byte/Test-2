@@ -671,9 +671,9 @@ h1,h2,h3,.ribbon,.brand{font-family:"Space Grotesk",sans-serif}
 }
 .menu-toggle:hover,.menu-toggle[aria-expanded="true"]{background:rgba(255,194,26,.09);border-color:rgba(255,194,26,.55)}
 .menu-toggle span{display:block;width:21px;height:2px;background:#f2f4f7;border-radius:2px;transition:transform .22s,opacity .22s}
-.menu-toggle[aria-expanded="true] span:first-child{transform:translateY(8px) rotate(45deg)}
-.menu-toggle[aria-expanded="true] span:nth-child(2){opacity:0}
-.menu-toggle[aria-expanded="true] span:last-child{transform:translateY(-8px) rotate(-45deg)}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(8px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-8px) rotate(-45deg)}
 .top nav{
   position:absolute;right:max(20px,calc((100% - 1160px)/2));top:calc(100% + 10px);
   display:flex;flex-direction:column;gap:0;min-width:210px;padding:8px;
