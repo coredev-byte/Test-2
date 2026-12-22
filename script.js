@@ -74,3 +74,40 @@ const parts=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Americ
 const isOpen=!("Sat Sun".split(" ").includes(parts.weekday)) && +parts.hour>=8 && +parts.hour<17;
 const status=document.getElementById("status");
 if(status){status.textContent=isOpen?"Em horário de atendimento":"Fora do horário: deixe sua mensagem";status.classList.toggle("open",isOpen);}
+
+
+// Navegação fixa com estado visual ao rolar.
+const header=document.querySelector(".top");
+const syncHeader=()=>{
+  if(!header)return;
+  header.classList.toggle("scrolled",window.scrollY>18);
+};
+syncHeader();
+addEventListener("scroll",syncHeader,{passive:true});
+
+// Mensagens de orçamento contextualizadas para cada serviço.
+$$(".circuits li").forEach(card=>{
+  const title=card.querySelector("h3")?.textContent?.trim();
+  const link=card.querySelector(".service-cta");
+  if(link && title){
+    const message=`Olá, Aurélio! Gostaria de saber mais sobre: ${title}.`;
+    link.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+    link.setAttribute("aria-label",`Consultar sobre ${title} pelo WhatsApp`);
+  }
+});
+
+// Entrada escalonada dos serviços: cada cartão ganha vida ao entrar no viewport.
+if("IntersectionObserver" in window && !reduce){
+  const serviceObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const card=entry.target;
+        const index=$$(".circuits li").indexOf(card);
+        card.style.transitionDelay=`${Math.max(0,index%2)*100}ms`;
+        card.classList.add("on");
+        serviceObserver.unobserve(card);
+      }
+    });
+  },{threshold:.16,rootMargin:"0px 0px -4% 0px"});
+  $$(".circuits li").forEach(card=>serviceObserver.observe(card));
+}
