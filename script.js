@@ -46,7 +46,12 @@ observe($$("[data-count]"), el => {
 // Comparador: permanece estável e responde ao toque/arraste.
 const box=document.querySelector(".compare"), range=box?.querySelector('input[type="range"]');
 if(box && range){
-  const setPos=v=>box.style.setProperty("--pos",v+"%");
+  const beforeLabel=box.querySelector(".lbl.a"), afterLabel=box.querySelector(".lbl.d");
+  const setPos=v=>{
+    box.style.setProperty("--pos",v+"%");
+    beforeLabel?.classList.toggle("is-hidden",Number(v)<22);
+    afterLabel?.classList.toggle("is-hidden",Number(v)>78);
+  };
   setPos(range.value);
   range.addEventListener("input",()=>setPos(range.value));
 }
