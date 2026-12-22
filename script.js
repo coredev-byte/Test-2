@@ -1,72 +1,76 @@
-// WhatsApp com DDI+DDD
+// Interações e animações do site Aurélio Campinas
 const WHATSAPP = "5519981118181";
-
-const $$ = s => document.querySelectorAll(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = matchMedia("(max-width: 820px), (pointer: coarse)").matches;
 
-if (WHATSAPP) $$("[data-contato]").forEach(a => a.href =
-  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá, Aurélio! Vim pelo site e quero um orçamento.")}`);
-
+if (WHATSAPP) $$("[data-contato]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá, Aurélio! Vim pelo site e quero um orçamento.")}`;
+});
 document.documentElement.classList.add("js");
 
-const once = (els, cls, fn, threshold = .2) => {
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add(cls); fn?.(e.target); io.unobserve(e.target);
-  }), { threshold });
-  els.forEach(el => io.observe(el));
+const observe = (elements, callback, threshold=.15) => {
+  if (!("IntersectionObserver" in window) || reduce) {
+    elements.forEach(el => callback(el));
+    return;
+  }
+  const io = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    callback(entry.target);
+    io.unobserve(entry.target);
+  }), {threshold, rootMargin:"0px 0px -5% 0px"});
+  elements.forEach(el => io.observe(el));
 };
 
-once($$(".reveal"), "in", null, .15);
-once($$(".circuits li"), "on", null, .7);
+// Entradas suaves por scroll com atraso progressivo nos grupos.
+observe($$(".reveal"), el => el.classList.add("in"), .12);
+observe($$(".circuits li"), (el, index) => el.classList.add("on"), .12);
+const stats = $$(".stats>div");
+stats.forEach((el,i)=>el.style.transitionDelay = reduce ? "0ms" : `${i*100}ms`);
+observe(stats, el => el.classList.add("in"), .18);
+const footer = document.querySelector("footer");
+if (footer) observe([footer], el => el.classList.add("footer-in"), .08);
 
-once($$("[data-count]"), "counted", el => {
+// Contadores entram em cena quando os números chegam à área visível.
+observe($$("[data-count]"), el => {
   if (reduce) return;
-  const end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now();
-  const tick = t => {
-    const p = Math.min(1, (t - t0) / 1400);
-    el.textContent = (end * (1 - (1 - p) ** 3)).toFixed(dec).replace(".", ",");
-    if (p < 1) requestAnimationFrame(tick);
+  const end=+el.dataset.count, dec=+(el.dataset.dec||0), start=performance.now(), duration=1350;
+  const tick=now=>{
+    const p=Math.min(1,(now-start)/duration), eased=1-Math.pow(1-p,3);
+    el.textContent=(end*eased).toFixed(dec).replace(".",",");
+    if(p<1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 }, .6);
 
-// antes e depois: faz uma demonstração e para assim que a pessoa tocar
-const box = document.querySelector(".compare"), range = box.querySelector("input");
-let touched = false;
-const setPos = v => box.style.setProperty("--pos", v + "%");
-range.addEventListener("input", () => { touched = true; setPos(range.value); });
-range.addEventListener("pointerdown", () => touched = true);
-once([box], "seen", () => {
-  // Não animar o comparador automaticamente: no celular isso parece
-  // que a página está pulando. A pessoa controla pelo slider.
-  box.classList.add("seen");
-}, .6);
+// Comparador: permanece estável e responde ao toque/arraste.
+const box=document.querySelector(".compare"), range=box?.querySelector('input[type="range"]');
+if(box && range){
+  const setPos=v=>box.style.setProperty("--pos",v+"%");
+  setPos(range.value);
+  range.addEventListener("input",()=>setPos(range.value));
+}
 
-// barra de progresso + parallax das fotos
-const bar = document.querySelector(".progress i"), par = $$("[data-parallax]");
-let queued = false;
-const onScroll = () => {
-  queued = false;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.transform = `scaleX(${max ? scrollY / max : 0})`;
-  if (reduce || matchMedia("(max-width: 820px), (pointer: coarse)").matches) {
-    par.forEach(img => img.style.translate = "0 0");
-    return;
-  }
-  par.forEach(img => {
-    const r = img.parentElement.getBoundingClientRect();
-    const d = (r.top + r.height / 2 - innerHeight / 2) * -img.dataset.parallax;
-    img.style.translate = `0 ${Math.max(-r.height * .05, Math.min(r.height * .05, d))}px`;
+// Faixa contínua, progresso de leitura e parallax sutil em telas grandes.
+const bar=document.querySelector(".progress i"), par=$$("[data-parallax]");
+let queued=false;
+const onScroll=()=>{
+  queued=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  if(bar) bar.style.transform=`scaleX(${max?scrollY/max:0})`;
+  if(reduce || mobile){par.forEach(img=>img.style.translate="0 0");return;}
+  par.forEach(img=>{
+    const r=img.parentElement.getBoundingClientRect();
+    const d=(r.top+r.height/2-innerHeight/2)*-(+img.dataset.parallax||.05);
+    img.style.translate=`0 ${Math.max(-r.height*.045,Math.min(r.height*.045,d))}px`;
   });
 };
-addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener("resize",onScroll,{passive:true});
 onScroll();
 
-// status pelo horário de Campinas
-const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", hourCycle: "h23" })
-  .formatToParts(new Date()).map(x => [x.type, x.value]));
-const open = !["Sat", "Sun"].includes(p.weekday) && +p.hour >= 8 && +p.hour < 17;
-const st = document.getElementById("status");
-st.textContent = open ? "Em horário de atendimento" : "Fora do horário: deixe sua mensagem";
-st.classList.toggle("open", open);
+// Status de atendimento no fuso de Campinas.
+const parts=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const isOpen=!("Sat Sun".split(" ").includes(parts.weekday)) && +parts.hour>=8 && +parts.hour<17;
+const status=document.getElementById("status");
+if(status){status.textContent=isOpen?"Em horário de atendimento":"Fora do horário: deixe sua mensagem";status.classList.toggle("open",isOpen);}
