@@ -116,3 +116,26 @@ if("IntersectionObserver" in window && !reduce){
   },{threshold:.16,rootMargin:"0px 0px -4% 0px"});
   $$(".circuits li").forEach(card=>serviceObserver.observe(card));
 }
+
+
+// Menu clássico de três linhas: abre, fecha e recolhe ao navegar.
+const menuButton=document.querySelector(".menu-toggle");
+const siteNav=document.querySelector("#site-nav");
+if(menuButton && siteNav){
+  const closeMenu=()=>{
+    header?.classList.remove("menu-open");
+    menuButton.setAttribute("aria-expanded","false");
+    menuButton.setAttribute("aria-label","Abrir menu");
+  };
+  menuButton.addEventListener("click",()=>{
+    const open=menuButton.getAttribute("aria-expanded")!=="true";
+    header?.classList.toggle("menu-open",open);
+    menuButton.setAttribute("aria-expanded",String(open));
+    menuButton.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");
+  });
+  siteNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu()});
+  document.addEventListener("click",event=>{
+    if(!header?.contains(event.target))closeMenu();
+  });
+}
