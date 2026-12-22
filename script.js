@@ -1,5 +1,5 @@
-// Quando tiver o WhatsApp, preencha com DDI+DDD (ex.: "5519999999999")
-const WHATSAPP = "";
+// WhatsApp com DDI+DDD
+const WHATSAPP = "5519981118181";
 
 const $$ = s => document.querySelectorAll(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
