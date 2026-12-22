@@ -31,6 +31,7 @@ h3{font-size:1.5rem;margin-bottom:6px}
 .hero-img{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:4/5}
 .hero-img img{width:100%;height:112%;object-fit:cover;margin-top:-6%}
 .hero-img figcaption{position:absolute;left:14px;bottom:14px;background:var(--bg);padding:6px 14px;border-radius:5px;font-size:.9rem}
+.ribbon-wrap{overflow:clip}
 .ribbon{background:var(--amp);color:#14110a;overflow:hidden;white-space:nowrap;font:800 2rem var(--h);text-transform:uppercase;padding:10px 0;transform:rotate(-1.2deg) scale(1.02)}
 .ribbon div{display:inline-flex;animation:slide 18s linear infinite}
 .ribbon span::after{content:"⚡";margin:0 28px}
