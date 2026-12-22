@@ -1,7 +1,7 @@
 :root{--bg:#0e1216;--panel:#171d23;--line:#2a333c;--txt:#eef1f3;--mut:#9aa7b2;--amp:#ffc21a;--blue:#2f8fff;--h:"Barlow Condensed",Impact,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Barlow,system-ui,sans-serif}
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
