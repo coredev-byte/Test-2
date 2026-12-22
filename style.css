@@ -34,7 +34,7 @@ h3{font-size:1.5rem;margin-bottom:6px}
 .ribbon-wrap{overflow:clip}
 .ribbon{background:var(--amp);color:#14110a;overflow:hidden;white-space:nowrap;font:800 2rem var(--h);text-transform:uppercase;padding:10px 0;transform:rotate(-1.2deg) scale(1.02)}
 .ribbon div{display:inline-flex;animation:slide 18s linear infinite}
-.ribbon span::after{content:"⚡";margin:0 28px}
+.ribbon span::after{content:"";display:inline-block;width:12px;height:12px;margin:0 30px;background:#14110a;transform:rotate(45deg);border:2px solid #14110a;box-shadow:0 0 0 3px var(--amp)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:16px;padding-bottom:20px}
 .stats strong{font:800 clamp(2.6rem,8vw,5.5rem) var(--h);color:var(--amp)}
 .stats p{color:var(--mut);line-height:1.3}
@@ -89,3 +89,36 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--mut);paddi
  .js .reveal,.js figure.reveal{opacity:1;transform:none;clip-path:none}
  .circuits li{opacity:1;transform:none}
 }
+
+/* Visual refresh: editorial, premium e responsivo */
+:root{--bg:#0a0d12;--panel:#151b23;--line:rgba(255,194,26,.28);--amp:#ffc21a;--txt:#f4f6f8;--mut:#a2aeba}
+body{background:radial-gradient(ellipse at 12% 12%,rgba(22,49,99,.24),transparent 34%),radial-gradient(ellipse at 88% 54%,rgba(255,194,26,.055),transparent 30%),var(--bg)}
+.top{padding-inline:max(20px,calc((100% - 1160px)/2));background:rgba(8,11,16,.82);border-bottom:1px solid rgba(255,194,26,.2)}
+.brand{display:flex;align-items:center;width:clamp(150px,22vw,230px);height:54px}
+.brand img{width:100%;height:100%;object-fit:contain;object-position:left center}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:8% 0 0 0;pointer-events:none;background:linear-gradient(135deg,rgba(24,52,102,.16),transparent 55%);border-radius:30px}
+.hero-img{border:1px solid rgba(255,194,26,.3);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(5,9,15,.5));pointer-events:none}
+.section{position:relative}
+#servicos{max-width:none;padding-inline:max(20px,calc((100% - 1200px)/2));background:linear-gradient(180deg,rgba(19,29,44,.4),rgba(10,13,18,0))}
+#trabalhos{background:radial-gradient(ellipse at 80% 50%,rgba(29,55,102,.18),transparent 60%)}
+.gallery{background:linear-gradient(180deg,rgba(255,194,26,.025),transparent)}
+.circuits li{background:linear-gradient(145deg,#1a222c,#11161d);border:1px solid rgba(255,194,26,.24);border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.16);transition:transform .45s,border-color .45s,box-shadow .45s,opacity .6s}
+.circuits li:hover{transform:translateY(-5px);border-color:rgba(255,194,26,.65);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.circuits i{border-radius:9px;border:1px solid #394652;box-shadow:inset 0 0 12px rgba(255,194,26,.06)}
+.circuits i::after{border-radius:5px}
+.compare{border:1px solid rgba(255,194,26,.35);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.4);isolation:isolate}
+.compare::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.07);border-radius:inherit;pointer-events:none}
+.lbl{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.handle{width:2px;background:#fff;box-shadow:0 0 12px rgba(255,194,26,.8)}
+.handle::after{content:"↔";width:52px;height:52px;border:3px solid #fff;box-shadow:0 0 24px rgba(255,194,26,.5);font:700 1.5rem Barlow,sans-serif}
+.gallery figure div{border:1px solid rgba(255,194,26,.25);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.contact iframe{border:1px solid rgba(255,194,26,.22);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.btn{border-radius:10px;box-shadow:0 6px 22px rgba(255,194,26,.08)}
+.btn.ghost{border-color:rgba(255,255,255,.18)}
+.whatsapp-float{position:fixed;right:24px;bottom:24px;z-index:30;width:62px;height:62px;display:grid;place-items:center;color:#07130c;background:#25d366;border:3px solid rgba(255,255,255,.85);border-radius:50%;box-shadow:0 8px 30px rgba(37,211,102,.3);transition:transform .25s,box-shadow .25s}
+.whatsapp-float svg{width:30px;height:30px}
+.whatsapp-float:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 36px rgba(37,211,102,.45)}
+@media(max-width:820px){.brand{width:170px;height:42px}.top{gap:10px}.top .btn.small{padding:8px 13px}.whatsapp-float{right:16px;bottom:18px;width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.circuits li:hover,.whatsapp-float:hover{transform:none}}
