@@ -638,3 +638,6 @@ html{scroll-padding-top:calc(var(--header-height) + 16px)}
  .top,.circuits li,.service-cta,.btn,.btn::after{transition:none!important}
  .circuits li:hover{transform:none!important}
 }
+
+.compare .lbl.a,.compare .lbl.d{clip-path:none!important;transition:opacity .16s ease,transform .16s ease}
+.compare .lbl.is-hidden{opacity:0;transform:translateY(-4px);pointer-events:none}
