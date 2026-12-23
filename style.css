@@ -913,3 +913,11 @@ footer a{color:#f4f6f8}
   .top,.top.scrolled{background:#ed914f!important}
   footer{background:#080d15!important}
 }
+
+
+/* Header fixo com laranja mais vivo */
+.top,.top.scrolled{
+  background:#ff7a1f!important;
+  border-bottom-color:rgba(32,37,43,.22);
+}
+@media(max-width:820px){.top,.top.scrolled{background:#ff7a1f!important}}
