@@ -889,3 +889,27 @@ footer a{color:#20252b}
 @media(max-width:820px){
   .top,footer{background:#ed914f}
 }
+
+
+/* Correção: a faixa laranja é somente o cabeçalho fixo do topo */
+.top,
+.top.scrolled{
+  background:#ed914f!important;
+  color:#20252b;
+  border-bottom-color:rgba(32,37,43,.18);
+  box-shadow:0 8px 24px rgba(27,35,43,.08);
+}
+.top nav a{color:#303840}
+.top nav a:hover{color:#080d15}
+.top .menu-toggle{border-color:rgba(32,37,43,.28)}
+.top .menu-toggle span{background:#20252b}
+footer{
+  background:#080d15!important;
+  color:#a2aeba;
+  border-top-color:rgba(255,255,255,.09);
+}
+footer a{color:#f4f6f8}
+@media(max-width:820px){
+  .top,.top.scrolled{background:#ed914f!important}
+  footer{background:#080d15!important}
+}
