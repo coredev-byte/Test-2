@@ -1,0 +1,47 @@
+name: Convert Aurelio presentation video
+on:
+  push:
+    branches:
+      - aurelio-campinas
+    paths:
+      - ".github/workflows/convert-aurelio-video.yml"
+      - "41f71411-599e-6a5c-59bc-3402f28e9d91.mov"
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: aurelio-campinas
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Convert MOV to web-compatible MP4
+        run: |
+          if [ ! -f aurelio-apresentacao.mp4 ]; then
+            ffmpeg -y -i "41f71411-599e-6a5c-59bc-3402f28e9d91.mov" \
+              -map 0:v:0 -map "0:a?" \
+              -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p \
+              -c:a aac -b:a 128k -movflags +faststart \
+              aurelio-apresentacao.mp4
+          fi
+
+      - name: Commit converted video
+        run: |
+          if [ -f aurelio-apresentacao.mp4 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add aurelio-apresentacao.mp4
+            if ! git diff --cached --quiet; then
+              git commit -m "Add browser-compatible MP4 presentation video"
+              git push origin HEAD:aurelio-campinas
+            fi
+          fi
