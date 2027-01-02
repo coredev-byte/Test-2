@@ -1244,3 +1244,8 @@ footer p,footer>span,.footer-legal{max-width:100%;text-align:center}
   .portfolio-card{padding:13px!important}
   .portfolio-photos{gap:7px!important;grid-auto-rows:145px!important}
 }
+
+/* Logo oficial transparente no cabeçalho */
+.brand{display:flex;align-items:center;flex:0 1 auto;min-width:0}
+.brand img{display:block;width:auto;height:clamp(42px,5vw,66px);max-width:min(360px,42vw);object-fit:contain;object-position:left center}
+@media(max-width:820px){.top{padding:7px 16px;min-height:60px}.brand img{height:48px;max-width:58vw}}
